@@ -5,13 +5,13 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 20:18:38 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 20:42:44 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Wed Feb 11 20:45:37 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
-global my_strncmp
+global strncmp
 
-my_strncmp:
+strncmp:
     XOR R8, R8
     XOR AL, AL
     XOR BL, BL

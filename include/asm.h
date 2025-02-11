@@ -5,7 +5,7 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Tue Feb 11 12:21:47 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Wed Feb 11 20:26:35 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Wed Feb 11 20:45:33 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #ifndef ASM_H_
@@ -16,6 +16,6 @@ int strlen(char *);
 char *strchr(char *, int);
 char *strrchr(char *, int);
 int strcmp(const char *, const char *);
-int my_strncmp(const char *, const char *, size_t);
+int strncmp(const char *, const char *, size_t);
 
 #endif /* !ASM_H_ */
