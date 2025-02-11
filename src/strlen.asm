@@ -5,18 +5,18 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Mon Feb 10 22:08:59 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 12:36:08 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Wed Feb 11 17:35:38 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
 global strlen
 
 strlen:
-    xor rax, rax ;rax à 0
-.next:
-    cmp byte [rdi + rax], 0 ;check si byte est 0
-    je .end ;si oui, exit
-    inc rax ;rax++
-    jmp .next ;recursive
+    XOR RAX, RAX
+.loop:
+    CMP BYTE[RDI + RAX], 0
+    JE  .end
+    inc RAX
+    JMP .loop
 .end:
-    ret ;return rax (len)
+    RET

@@ -5,7 +5,7 @@
 ## Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ##
 ## Started on  Mon Feb 10 22:07:08 2025 Elias Josué HAJJAR LLAUQUEN
-## Last update Wed Feb 11 12:27:17 2025 Elias Josué HAJJAR LLAUQUEN
+## Last update Wed Feb 11 17:36:20 2025 Elias Josué HAJJAR LLAUQUEN
 ##
 
 NAME	=	libasm.so
@@ -46,3 +46,7 @@ tests_run:
 	$(CC) -o unit_tests tests/*.c -L. -lasm $(COVERAGE_FLAGS) &&	\
 	./unit_tests &&	\
 	gcovr --exclude tests/test_strlen.c --branches
+
+test:
+	$(MAKE)
+	gcc main.c -L. -lasm
