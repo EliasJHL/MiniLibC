@@ -5,7 +5,7 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 17:48:13 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 19:34:17 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Wed Feb 11 19:56:46 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
@@ -19,7 +19,7 @@ strrchr:
 .loop:
     CMP BYTE[RDI], 0
     JE  .finish
-    CMP BYTE [RDI], SIL
+    CMP BYTE[RDI], SIL
     JE  .found
     INC RDI
     JMP .loop
