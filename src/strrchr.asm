@@ -5,14 +5,14 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 17:48:13 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 19:33:22 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Wed Feb 11 19:34:17 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
-global my_strrchr
+global strrchr
 
 
-my_strrchr:
+strrchr:
     XOR RAX, RAX
     XOR RCX, RCX
     XOR R8, R8
