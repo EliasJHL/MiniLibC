@@ -5,7 +5,7 @@
 ## Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ##
 ## Started on  Mon Feb 10 22:07:08 2025 Elias Josué HAJJAR LLAUQUEN
-## Last update Wed Feb 11 17:36:20 2025 Elias Josué HAJJAR LLAUQUEN
+## Last update Wed Feb 11 17:36:54 2025 Elias Josué HAJJAR LLAUQUEN
 ##
 
 NAME	=	libasm.so
@@ -35,7 +35,7 @@ re:	fclean all
 clean:
 	$(RM) -f $(OBJ)
 	$(RM) -f *.gcno
-	$(RM) -f *.gcda	
+	$(RM) -f *.gcda
 	$(RM) -f *.gcov
 
 fclean: clean
