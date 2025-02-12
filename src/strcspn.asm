@@ -5,7 +5,7 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Wed Feb 12 18:07:04 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Thu Feb 12 18:11:05 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Thu Feb 12 18:12:13 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
@@ -39,5 +39,5 @@ strcspn:
     MOV RAX, R9
     RET
 .exit:
-    XOR RAX, RAX
+    XOR RAX, R9
     RET
