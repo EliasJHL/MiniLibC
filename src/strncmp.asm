@@ -5,36 +5,39 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 20:18:38 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 20:48:36 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Thu Feb 12 19:03:06 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
 global strncmp
 
 strncmp:
-    XOR R8, R8
     XOR AL, AL
     XOR BL, BL
-    MOV R8, 1
 .loop:
-    CMP BYTE[RDI], 0
-    JE .exec
-    CMP BYTE[RSI], 0
-    JE .exec
+    CMP RDX, 0
+    JE .return
 
-    CMP R8, RDX
-    JG .exec
+    MOV AL, BYTE[RDI]
+    MOV BL, BYTE[RSI]
+    
+    CMP AL, 0
+    JE .exec
+    CMP BL, 0
     JE .exec
     
     CMP AL, BL
     JNE .exec
     
-    INC R8
     INC RDI
     INC RSI
+    DEC RDX
     JMP .loop
 .exec:
+    MOVZX RAX, AL
+    MOVZX RBX, BL
+    SUB RAX, RBX
+    RET
+.return:
     XOR RAX, RAX
-    MOV AL, BYTE[RDI]
-    SUB AL, BYTE[RSI]
     RET
