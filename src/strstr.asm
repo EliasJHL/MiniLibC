@@ -5,7 +5,7 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 20:45:06 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Wed Feb 11 21:24:51 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Wed Feb 11 21:29:33 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
@@ -18,21 +18,21 @@ strstr:
     MOV CL, BYTE[RSI]
 .loop:
     CMP BYTE[RDI], 0
-    JE .exit
+    JE  .exit
     CMP BYTE[RDI], CL
     JE  .equal
     INC RDI
     JMP .loop
 .equal:
     CMP BYTE[RSI + R8], 0
-    JE .return
+    JE  .return
     MOV AL, BYTE[RDI + R8]
     MOV BL, BYTE[RSI + R8]
     CMP AL, BL
     JNE .reset
     INC R8
     JMP .equal
-.reset: 
+.reset:
     XOR R8, R8
     INC RDI
     JMP .loop
