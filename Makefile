@@ -5,7 +5,7 @@
 ## Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ##
 ## Started on  Mon Feb 10 22:07:08 2025 Elias Josué HAJJAR LLAUQUEN
-## Last update Wed Feb 11 18:02:57 2025 Elias Josué HAJJAR LLAUQUEN
+## Last update Fri Feb 13 11:17:19 2025 Elias Josué HAJJAR LLAUQUEN
 ##
 
 NAME	=	libasm.so
@@ -13,22 +13,25 @@ NAME	=	libasm.so
 UNIT_TEST_NAME	=	unit_tests
 
 OBJ	=	$(SRC:.asm=.o)
+OBJ-CRIT	=	$(SRC-CRIT:.c=.o)
 
 ASM	=	nasm
 
-CFLAGS	=	-fPIC -shared -z noexecstack
-COVERAGE_FLAGS	=	--coverage -lcriterion -ftest-coverage -fprofile-arcs
+LDFLAGS	=	-fPIC -shared -z noexecstack
+CFLAGS	=	-Iinclude -fno-builtin
+COVERAGE_FLAGS	=	--coverage -lcriterion -ldl
 ASMFLAGS	=	-f elf64 -g
+LDFLAGS		=	-shared
 
 SRC	=	$(wildcard src/*.asm)
 
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(COVERAGE_FLAGS)
+	$(LD) $(LDFLAGS) -o $(NAME) $(OBJ)
 
 %.o:	%.asm
-	$(ASM) $(ASMFLAGS) $< -o $@
+	$(ASM) $(ASMFLAGS) -o $@ $<
 
 re:	fclean all
 
@@ -42,10 +45,10 @@ fclean: clean
 	$(RM) -f $(NAME)
 	$(RM) -f $(UNIT_TEST_NAME)
 
-tests_run:
-	$(CC) -o unit_tests tests/*.c -L. -lasm $(COVERAGE_FLAGS) &&	\
-	./unit_tests &&	\
-	gcovr --exclude tests/test_strlen.c --branches
+test_run:	all $(OBJ-CRIT)
+	@$(CC) $(CFLAGS) $(COVERAGE_FLAGS) $(OBJ-CRIT)
+	$(MAKE) clean
+	./a.out
 
 test:
 	$(MAKE)
