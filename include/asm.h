@@ -5,7 +5,7 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Tue Feb 11 12:21:47 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Fri Feb 13 11:53:15 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Fri Feb 13 12:05:59 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #ifndef ASM_H_
@@ -13,6 +13,7 @@
 #include <stddef.h>
 
 void start(void);
+void redirect_all_stdout(void);
 extern int (*my_strlen)(char *); 
 extern char *(*my_strchr)(char *, int);
 extern char *(*my_strrchr)(char *, int);

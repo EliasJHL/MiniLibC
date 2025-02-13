@@ -5,9 +5,11 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Mon Feb 10 14:57:38 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Fri Feb 13 11:56:22 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Fri Feb 13 12:06:01 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
+#include <criterion/criterion.h>
+#include <criterion/redirect.h>
 #include "../include/asm.h"
 #include <dlfcn.h>
 #include <stdio.h>
@@ -24,6 +26,13 @@ int (*my_strcasecmp)(const char *, const char *);
 void *(*my_memset)(void *s, int c, size_t n);
 void *(*my_memcpy)(void *dest, const void *src, size_t n);
 void *(*my_memmove)(void *dest, const void *src, size_t n);
+
+void redirect_all_stdout(void)
+{
+    cr_redirect_stdout();
+    cr_redirect_stderr();
+    start();
+}
 
 void start(void) {
     void *handle = dlopen("./libasm.so", RTLD_LAZY);
