@@ -5,7 +5,7 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 19:35:20 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Thu Feb 12 18:17:12 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Fri Feb 13 14:30:22 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
@@ -15,13 +15,13 @@ strcmp:
     XOR AL, AL
     XOR BL, BL
 .loop:
-    CMP BYTE[RDI], 0
-    JE .exec
-    CMP BYTE[RSI], 0
-    JE .exec
-
     MOV AL, BYTE[RDI]
     MOV BL, BYTE[RSI]
+    
+    CMP AL, 0
+    JE .exec
+    CMP BL, 0
+    JE .exec
     
     CMP AL, BL
     JNE .exec
@@ -30,19 +30,8 @@ strcmp:
     INC RSI
     JMP .loop
 .exec:
-    MOV AL, BYTE[RDI]
-    SUB AL, BYTE[RSI]
-    CMP AL, 0
-    JL .minus
-    JG .sup
-    XOR RAX, RAX
-    RET
-.sup:
-    XOR RAX, RAX
-    MOV AL, 1
-    RET
-.minus:
-    XOR RAX, RAX
-    MOV AL, -1
+    MOVZX RAX, AL
+    MOVZX RBX, BL
+    SUB RAX, RBX
     RET
     

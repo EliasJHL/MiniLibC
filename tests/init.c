@@ -5,7 +5,7 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Mon Feb 10 14:57:38 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Fri Feb 13 12:06:01 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Fri Feb 13 14:30:29 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #include <criterion/criterion.h>
@@ -29,9 +29,9 @@ void *(*my_memmove)(void *dest, const void *src, size_t n);
 
 void redirect_all_stdout(void)
 {
+    start();
     cr_redirect_stdout();
     cr_redirect_stderr();
-    start();
 }
 
 void start(void) {
