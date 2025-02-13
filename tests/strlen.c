@@ -5,25 +5,24 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Mon Feb 10 22:34:09 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Wed Feb 11 21:43:41 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Fri Feb 13 11:56:38 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 #include "../include/asm.h"
+#include <string.h>
 
 void redirect_all_stdout(void)
 {
     cr_redirect_stdout();
     cr_redirect_stderr();
-}
-
-int my_strlen(void)
-{
-    return strlen("Hello");
+    start();
 }
 
 Test(errors, exit_code, .init=redirect_all_stdout)
 {
-    cr_assert_eq(my_strlen(), 5);
+    char buffer[6] = "Hello\0";
+
+    cr_assert_eq(my_strlen(buffer), strlen(buffer));
 }

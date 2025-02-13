@@ -5,7 +5,7 @@
 ## Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ##
 ## Started on  Mon Feb 10 22:07:08 2025 Elias Josué HAJJAR LLAUQUEN
-## Last update Fri Feb 13 11:17:19 2025 Elias Josué HAJJAR LLAUQUEN
+## Last update Fri Feb 13 11:57:05 2025 Elias Josué HAJJAR LLAUQUEN
 ##
 
 NAME	=	libasm.so
@@ -13,12 +13,13 @@ NAME	=	libasm.so
 UNIT_TEST_NAME	=	unit_tests
 
 OBJ	=	$(SRC:.asm=.o)
-OBJ-CRIT	=	$(SRC-CRIT:.c=.o)
+SRC-CRIT	=	$(wildcard tests/*.c)
+OBJ-CRIT	=	$(SRC-CRIT:./tests/.c=./tests/.o)
 
 ASM	=	nasm
 
 LDFLAGS	=	-fPIC -shared -z noexecstack
-CFLAGS	=	-Iinclude -fno-builtin
+CFLAGS	=	-fno-builtin
 COVERAGE_FLAGS	=	--coverage -lcriterion -ldl
 ASMFLAGS	=	-f elf64 -g
 LDFLAGS		=	-shared
@@ -47,7 +48,6 @@ fclean: clean
 
 test_run:	all $(OBJ-CRIT)
 	@$(CC) $(CFLAGS) $(COVERAGE_FLAGS) $(OBJ-CRIT)
-	$(MAKE) clean
 	./a.out
 
 test:
