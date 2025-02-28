@@ -5,7 +5,7 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Thu Feb 13 14:32:19 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Fri Feb 13 14:34:17 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Fri Feb 13 14:35:41 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #include <criterion/criterion.h>

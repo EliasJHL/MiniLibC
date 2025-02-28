@@ -5,7 +5,7 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 19:35:20 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Fri Feb 13 14:30:48 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Fri Feb 27 10:31:43 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
@@ -34,4 +34,3 @@ strcmp:
     MOVZX RBX, BL
     SUB RAX, RBX
     RET
-    

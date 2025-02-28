@@ -5,7 +5,7 @@
 ** Login   <elias-josue.hajjar-llauquen@epitech.eu>
 **
 ** Started on  Thu Feb 13 12:00:08 2025 Elias Josué HAJJAR LLAUQUEN
-** Last update Fri Feb 13 14:21:05 2025 Elias Josué HAJJAR LLAUQUEN
+** Last update Sat Feb 28 18:01:16 2025 Elias Josué HAJJAR LLAUQUEN
 */
 
 #include <criterion/criterion.h>
@@ -29,7 +29,7 @@ Test(error_strchr_2, exit_code, .init=redirect_all_stdout)
 
 Test(error_strchr_3, exit_code, .init=redirect_all_stdout)
 {
-    char buffer[] = "Hello WORLD!";
+    char buffer[] = "Hello\n WORLD!";
 
     cr_assert_eq(my_strchr(buffer, 5), strchr(buffer, 5));
 }

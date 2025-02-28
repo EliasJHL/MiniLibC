@@ -5,7 +5,7 @@
 ## Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ##
 ## Started on  Mon Feb 10 22:07:08 2025 Elias Josué HAJJAR LLAUQUEN
-## Last update Fri Feb 13 12:00:26 2025 Elias Josué HAJJAR LLAUQUEN
+## Last update Sat Feb 28 18:00:45 2025 Elias Josué HAJJAR LLAUQUEN
 ##
 
 NAME	=	libasm.so
@@ -40,16 +40,12 @@ clean:
 	$(RM) -f $(OBJ)
 	$(RM) -f *.gcno
 	$(RM) -f *.gcda
-	$(RM) -f *.gcov
+	$(RM) -f *.gcov 
 
 fclean: clean
 	$(RM) -f $(NAME)
 	$(RM) -f $(UNIT_TEST_NAME)
 
 test_run:	all $(OBJ-CRIT)
-	@$(CC) $(CFLAGS) $(COVERAGE_FLAGS) $(OBJ-CRIT)
-	./a.out
-
-test:
-	$(MAKE)
-	gcc main.c -L. -lasm
+	@$(CC) $(LDFLAGS) -o $(NAME) $(OBJ) -L. -lcriterion
+	@$(CC) $(CFLAGS) $(COVERAGE_FLAGS) -o $(UNIT_TEST_NAME) $(OBJ-CRIT)

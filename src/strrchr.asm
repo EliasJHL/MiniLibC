@@ -5,16 +5,16 @@
 ;; Login   <elias-josue.hajjar-llauquen@epitech.eu>
 ;;
 ;; Started on  Tue Feb 11 17:48:13 2025 Elias Josué HAJJAR LLAUQUEN
-;; Last update Thu Feb 12 19:20:37 2025 Elias Josué HAJJAR LLAUQUEN
+;; Last update Sat Feb 28 18:18:45 2025 Elias Josué HAJJAR LLAUQUEN
 ;;
 
 section .text
 global strrchr
 
+;; char avec \ ne passent pas.
 
 strrchr:
     XOR RAX, RAX
-    XOR RCX, RCX
     XOR R8, R8
 .loop:
     CMP BYTE[RDI], 0
